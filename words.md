@@ -31,6 +31,7 @@ We shall see him, but in heaven;
 Set at God's right hand on high;
 Where, like stars, his children crowned
 All in white shall wait around.
+
 <sub>CCLI #197156 by Cecil Frances Humphreys Alexander and Henry John Gauntlett
 Public Domain. CCLI License No. 2054<sub>
 
@@ -65,6 +66,7 @@ Sing in exultation
 Sing all ye citizens of heaven above
 Glory to God in the highest
 **O come let us adore Him...**
+
 <sub>CCLI #4758525 by C. Frederick Oakeley, John Francis Wade, and William Henry Monk
 Public Domain. CCLI License No. 2054<sub>
 
@@ -121,6 +123,7 @@ Each other now embrace.
 This holy tide of Christmas
 All others doth deface:
 **O tidings of comfort and joy...**
+
 <sub>CCLI #39441
 Public Domain. CCLI License No. 2054<sub>
 
@@ -169,6 +172,7 @@ All out of darkness we have light
 Which made the angels sing this night
 Glory to God and peace to men
 Now and for evermore Amen
+
 <sub>CCLI #2403494 by Ralph Vaughan Williams
 Public Domain. CCLI License No. 2054<sub>
 
@@ -221,6 +225,7 @@ Teach us by your lowly birth;
 Grant that we may ever be
 Taught by such humility.
 **Hail, thou ever-blessed morn...**
+
 <sub>CCLI #260784 by John Goss and Edward Caswall
 Public Domain. CCLI License No. 2054<sub>
 **Bible Reading**
@@ -231,6 +236,7 @@ Luke chapter 1: Mary is told she will give birth to God’s Son
 34 And Mary said to the angel, “How will this be, since I am a virgin?”
 35 And the angel answered her, “The Holy Spirit will come upon you, and the power of the Most High will overshadow you; therefore the child to be born will be called holy—the Son of God. 36 And behold, your relative Elizabeth in her old age has also conceived a son, and this is the sixth month with her who was called barren. 37 For nothing will be impossible with God.” 38 And Mary said, “Behold, I am the servant of the Lord; let it be to me according to your word.” And the angel departed from her.
 ESV
+
 **Carol:**
 
 1. Joy to the world - the Lord has come!
@@ -252,6 +258,7 @@ Wherever guilt is found.
 And makes the nations prove
 The glories of his righteousness,
 The wonders of his love.
+
 <sub>CCLI #24016 by George Frederic Handel and Isaac Watts
 Public Domain. CCLI License No. 2054<sub>
 
@@ -299,6 +306,7 @@ We hear the Christmas angels
 The great glad tidings tell -
 O come to us, abide with us,
 Our Lord Emmanuel.
+
 <sub>by Phillips Brooks
 . CCLI License No. 2054<sub>
 
@@ -429,6 +437,7 @@ Born to raise the sons of earth
 Born to give them second birth
 Hark the herald angels sing
 Glory to the newborn King
+
 <sub>CCLI #27738 by Felix Mendelssohn and Charles Wesley
 Public Domain. CCLI License No. 2054<sub>
 

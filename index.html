@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f3ed">
+    <meta name="theme-color" content="#0b1f3a">
     <link rel="icon" href="data:,">
     <title>Carols by Candlelight 2026</title>
     <style>
       :root {
-        color-scheme: light;
+        color-scheme: dark;
         font-family: var(--reading-font, Georgia, "Times New Roman", serif);
         font-size: var(--reading-size, 18px);
-        color: #252c27;
-        background: #f6f3ed;
+        color: #f5f8ff;
+        background: #0b1f3a;
       }
 
       * {
@@ -29,7 +29,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
-        border-bottom: 1px solid #dedbd3;
+        border-bottom: 1px solid #35527c;
       }
 
       .wordmark {
@@ -49,7 +49,7 @@
         width: 2.75rem;
         height: 2.75rem;
         place-items: center;
-        border: 1px solid #c9c7bf;
+        border: 1px solid #5f7ea9;
         border-radius: 50%;
         color: inherit;
         background: transparent;
@@ -58,13 +58,13 @@
 
       .options-button:hover,
       .options-button:focus-visible {
-        background: #e9e5dc;
+        background: #1f3b61;
       }
 
       .options-button:focus-visible,
       select:focus-visible,
       input:focus-visible {
-        outline: 2px solid #426b58;
+        outline: 2px solid #9dc0ff;
         outline-offset: 3px;
       }
 
@@ -80,10 +80,10 @@
         right: 0;
         width: min(18rem, calc(100vw - 2.5rem));
         padding: 1.25rem;
-        border: 1px solid #dedbd3;
+        border: 1px solid #4f6e96;
         border-radius: 0.75rem;
-        background: #fffefa;
-        box-shadow: 0 0.75rem 2rem rgb(37 44 39 / 12%);
+        background: #122a4a;
+        box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 28%);
         font-family: Arial, sans-serif;
         font-size: 0.9rem;
       }
@@ -115,15 +115,15 @@
       select,
       input {
         width: 100%;
-        accent-color: #426b58;
+        accent-color: #9dc0ff;
       }
 
       select {
         padding: 0.55rem;
-        border: 1px solid #c9c7bf;
+        border: 1px solid #5f7ea9;
         border-radius: 0.4rem;
         color: inherit;
-        background: #fffefa;
+        background: #0f2441;
         font: inherit;
       }
 
@@ -134,7 +134,7 @@
 
       .eyebrow {
         margin: 0 0 1rem;
-        color: #557462;
+        color: #bdd5ff;
         font-family: Arial, sans-serif;
         font-size: 0.75rem;
         font-weight: 700;
@@ -153,13 +153,13 @@
       .intro {
         max-width: 37rem;
         margin: 1.5rem 0 3rem;
-        color: #59615b;
+        color: #d7e5ff;
         font-size: 1.15em;
         line-height: 1.65;
       }
 
       .story {
-        border-top: 1px solid #dedbd3;
+        border-top: 1px solid #35527c;
         padding-top: 1.5rem;
         line-height: 1.8;
       }
@@ -181,13 +181,13 @@
       }
 
       .story .meta {
-        color: #68716a;
+        color: #b6c8e8;
         font-size: 0.9em;
       }
 
       footer {
         padding: 1.5rem;
-        color: #68716a;
+        color: #b6c8e8;
         font-family: Arial, sans-serif;
         font-size: 0.8rem;
         text-align: center;
@@ -233,18 +233,14 @@
     </header>
 
     <main>
-      <p class="eyebrow">A little space to read</p>
-      <h1>Words, at your pace.</h1>
-      <p class="intro">
-        A quiet place for a few words. Use the options above to make this page
-        feel comfortable to read.
-      </p>
+      <p class="eyebrow">Click the cog wheel icon to open the text options.</p>
+       
       <article class="story" id="story-content" aria-label="Carols by Candlelight words">
         <p>Loading words...</p>
       </article>
     </main>
 
-    <footer>Take your time. Make yourself comfortable.</footer>
+    <footer><a href="https://www.jpc.org.uk/groups-events/app/church-life/life">Find out more about Jesus at our LiFE events</a></footer>
 
     <script>
       const optionsButton = document.querySelector("#options-button");
