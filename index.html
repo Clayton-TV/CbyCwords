@@ -168,6 +168,23 @@
         margin: 0 0 1.25rem;
       }
 
+      .story h2 {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+        line-height: 1.2;
+      }
+
+      .story h3 {
+        margin: 2rem 0 1rem;
+        font-size: 1.15rem;
+        font-family: Arial, sans-serif;
+      }
+
+      .story .meta {
+        color: #68716a;
+        font-size: 0.9em;
+      }
+
       footer {
         padding: 1.5rem;
         color: #68716a;
@@ -222,25 +239,8 @@
         A quiet place for a few words. Use the options above to make this page
         feel comfortable to read.
       </p>
-      <article class="story" aria-label="Placeholder text">
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vitae
-          sapien sed justo interdum feugiat. Integer a mauris ut neque
-          ullamcorper aliquet, and the afternoon light settles softly across
-          the page.
-        </p>
-        <p>
-          Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
-          posuere cubilia curae; Sed blandit, nibh sed posuere vulputate, quam
-          erat consequat magna, vitae dictum neque justo non erat. Curabitur
-          varius, lorem at aliquam tincidunt, lectus erat finibus risus.
-        </p>
-        <p>
-          Pellentesque habitant morbi tristique senectus et netus et malesuada
-          fames ac turpis egestas. Suspendisse potenti. Aenean sit amet augue
-          at lorem feugiat tincidunt, while the little details find their own
-          rhythm.
-        </p>
+      <article class="story" id="story-content" aria-label="Carols by Candlelight words">
+        <p>Loading words...</p>
       </article>
     </main>
 
@@ -252,6 +252,80 @@
       const fontFamily = document.querySelector("#font-family");
       const textSize = document.querySelector("#text-size");
       const textSizeValue = document.querySelector("#text-size-value");
+      const storyContent = document.querySelector("#story-content");
+
+      function escapeHtml(text) {
+        return text
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function renderInlineMarkdown(text) {
+        const escaped = escapeHtml(text);
+        return escaped.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      }
+
+      function superscriptVerseNumbers(html) {
+        return html.replace(/(^|[.!?;:]\s+|<br>)(\d{1,3})(?=\s)/g, "$1<sup>$2</sup>");
+      }
+
+      function renderMarkdown(markdown) {
+        const normalized = markdown.replaceAll("\r\n", "\n");
+        const blocks = normalized
+          .split(/\n\s*\n/g)
+          .map((block) => block.trim())
+          .filter(Boolean);
+
+        let isBibleReadingSection = false;
+        const htmlParts = [];
+
+        for (const block of blocks) {
+          if (block.startsWith("## ")) {
+            htmlParts.push(`<h2>${renderInlineMarkdown(block.slice(3).trim())}</h2>`);
+            continue;
+          }
+
+          if (/^\*\*.*\*\*$/.test(block)) {
+            const text = block.slice(2, -2).trim();
+            isBibleReadingSection = /^Bible Reading:?$/i.test(text);
+            htmlParts.push(`<h3>${renderInlineMarkdown(text)}</h3>`);
+            continue;
+          }
+
+          const cleanBlock = block.replaceAll("<sub>", "").trim();
+          let rendered = cleanBlock
+            .split("\n")
+            .map((line) => renderInlineMarkdown(line))
+            .join("<br>");
+
+          if (isBibleReadingSection) {
+            rendered = superscriptVerseNumbers(rendered);
+          }
+
+          const isMeta = cleanBlock.includes("CCLI") || cleanBlock.startsWith("Jesmond Parish Church,");
+          htmlParts.push(`<p${isMeta ? ' class="meta"' : ""}>${rendered}</p>`);
+        }
+
+        return htmlParts.join("\n");
+      }
+
+      async function loadWords() {
+        try {
+          const response = await fetch("words.md", { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`Failed to load words.md: ${response.status}`);
+          }
+
+          const markdown = await response.text();
+          storyContent.innerHTML = renderMarkdown(markdown);
+        } catch {
+          storyContent.innerHTML =
+            "<p>Could not load words.md. Please serve this folder via a local web server and refresh.</p>";
+        }
+      }
 
       function setOptionsOpen(isOpen) {
         optionsPanel.hidden = !isOpen;
@@ -283,6 +357,8 @@
           optionsButton.focus();
         }
       });
+
+      loadWords();
     </script>
   </body>
 </html>
