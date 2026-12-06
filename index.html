@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ed">
+    <link rel="icon" href="data:,">
+    <title>CbyCwords</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: var(--reading-font, Georgia, "Times New Roman", serif);
+        font-size: var(--reading-size, 18px);
+        color: #252c27;
+        background: #f6f3ed;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+        border-bottom: 1px solid #dedbd3;
+      }
+
+      .wordmark {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .options-wrap {
+        position: relative;
+      }
+
+      .options-button {
+        display: grid;
+        width: 2.75rem;
+        height: 2.75rem;
+        place-items: center;
+        border: 1px solid #c9c7bf;
+        border-radius: 50%;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .options-button:hover,
+      .options-button:focus-visible {
+        background: #e9e5dc;
+      }
+
+      .options-button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #426b58;
+        outline-offset: 3px;
+      }
+
+      .options-button svg {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      .options-panel {
+        position: absolute;
+        z-index: 1;
+        top: calc(100% + 0.75rem);
+        right: 0;
+        width: min(18rem, calc(100vw - 2.5rem));
+        padding: 1.25rem;
+        border: 1px solid #dedbd3;
+        border-radius: 0.75rem;
+        background: #fffefa;
+        box-shadow: 0 0.75rem 2rem rgb(37 44 39 / 12%);
+        font-family: Arial, sans-serif;
+        font-size: 0.9rem;
+      }
+
+      .options-panel[hidden] {
+        display: none;
+      }
+
+      .options-panel h2 {
+        margin: 0 0 1rem;
+        font-size: 1rem;
+      }
+
+      .control {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .control + .control {
+        margin-top: 1rem;
+      }
+
+      .control-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      select,
+      input {
+        width: 100%;
+        accent-color: #426b58;
+      }
+
+      select {
+        padding: 0.55rem;
+        border: 1px solid #c9c7bf;
+        border-radius: 0.4rem;
+        color: inherit;
+        background: #fffefa;
+        font: inherit;
+      }
+
+      main {
+        width: min(100% - 2.5rem, 46rem);
+        margin: clamp(3.5rem, 9vw, 7rem) auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: #557462;
+        font-family: Arial, sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+      }
+
+      .intro {
+        max-width: 37rem;
+        margin: 1.5rem 0 3rem;
+        color: #59615b;
+        font-size: 1.15em;
+        line-height: 1.65;
+      }
+
+      .story {
+        border-top: 1px solid #dedbd3;
+        padding-top: 1.5rem;
+        line-height: 1.8;
+      }
+
+      .story p {
+        margin: 0 0 1.25rem;
+      }
+
+      footer {
+        padding: 1.5rem;
+        color: #68716a;
+        font-family: Arial, sans-serif;
+        font-size: 0.8rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="wordmark">CbyCwords</p>
+      <div class="options-wrap">
+        <button
+          class="options-button"
+          id="options-button"
+          type="button"
+          aria-label="Text options"
+          aria-controls="options-panel"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/>
+          </svg>
+        </button>
+        <section class="options-panel" id="options-panel" aria-labelledby="options-heading" hidden>
+          <h2 id="options-heading">Reading options</h2>
+          <div class="control">
+            <label for="font-family">Font</label>
+            <select id="font-family">
+              <option value='Georgia, "Times New Roman", serif'>Serif</option>
+              <option value='Arial, Helvetica, sans-serif'>Sans serif</option>
+              <option value='"Courier New", monospace'>Monospace</option>
+            </select>
+          </div>
+          <div class="control">
+            <label class="control-label" for="text-size">
+              <span>Text size</span>
+              <output id="text-size-value" for="text-size">18 px</output>
+            </label>
+            <input id="text-size" type="range" min="14" max="28" value="18">
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">A little space to read</p>
+      <h1>Words, at your pace.</h1>
+      <p class="intro">
+        A quiet place for a few words. Use the options above to make this page
+        feel comfortable to read.
+      </p>
+      <article class="story" aria-label="Placeholder text">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vitae
+          sapien sed justo interdum feugiat. Integer a mauris ut neque
+          ullamcorper aliquet, and the afternoon light settles softly across
+          the page.
+        </p>
+        <p>
+          Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
+          posuere cubilia curae; Sed blandit, nibh sed posuere vulputate, quam
+          erat consequat magna, vitae dictum neque justo non erat. Curabitur
+          varius, lorem at aliquam tincidunt, lectus erat finibus risus.
+        </p>
+        <p>
+          Pellentesque habitant morbi tristique senectus et netus et malesuada
+          fames ac turpis egestas. Suspendisse potenti. Aenean sit amet augue
+          at lorem feugiat tincidunt, while the little details find their own
+          rhythm.
+        </p>
+      </article>
+    </main>
+
+    <footer>Take your time. Make yourself comfortable.</footer>
+
+    <script>
+      const optionsButton = document.querySelector("#options-button");
+      const optionsPanel = document.querySelector("#options-panel");
+      const fontFamily = document.querySelector("#font-family");
+      const textSize = document.querySelector("#text-size");
+      const textSizeValue = document.querySelector("#text-size-value");
+
+      function setOptionsOpen(isOpen) {
+        optionsPanel.hidden = !isOpen;
+        optionsButton.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      optionsButton.addEventListener("click", () => {
+        setOptionsOpen(optionsPanel.hidden);
+      });
+
+      fontFamily.addEventListener("change", () => {
+        document.documentElement.style.setProperty("--reading-font", fontFamily.value);
+      });
+
+      textSize.addEventListener("input", () => {
+        textSizeValue.value = `${textSize.value} px`;
+        document.documentElement.style.setProperty("--reading-size", `${textSize.value}px`);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".options-wrap")) {
+          setOptionsOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !optionsPanel.hidden) {
+          setOptionsOpen(false);
+          optionsButton.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
